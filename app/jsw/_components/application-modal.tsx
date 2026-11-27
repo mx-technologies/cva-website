@@ -137,6 +137,8 @@ export default function ApplicationModal() {
   const { isOpen, closeModal } = useApplication();
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [form, setForm] = useState<FormData>(INITIAL);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -150,7 +152,14 @@ export default function ApplicationModal() {
   // Reset on close
   useEffect(() => {
     if (!isOpen) {
-      setTimeout(() => { setStep(1); setSubmitted(false); setForm(INITIAL); setErrors({}); }, 300);
+      setTimeout(() => {
+        setStep(1);
+        setSubmitted(false);
+        setIsSubmitting(false);
+        setSubmitError(null);
+        setForm(INITIAL);
+        setErrors({});
+      }, 300);
     }
   }, [isOpen]);
 
@@ -248,11 +257,47 @@ export default function ApplicationModal() {
 
   function prev() { setStep((s) => Math.max(1, s - 1)); }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     const e = validate(step);
     if (Object.keys(e).length) { setErrors(e); return; }
-    // TODO: wire to API endpoint
-    setSubmitted(true);
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+    try {
+      const res = await fetch('/api/jsw/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullLegalName: form.fullLegalName,
+          preferredName: form.preferredName,
+          dateOfBirth: form.dateOfBirth,
+          email: form.email,
+          whatsapp: form.whatsapp,
+          countryCity: form.countryCity,
+          highestQualification: form.highestQualification,
+          currentOccupation: form.currentOccupation,
+          organisation: form.organisation,
+          pathway: form.pathway,
+          howHeard: form.howHeard,
+          agreeWhatsApp: form.agreeWhatsApp,
+          agreeMarketing: form.agreeMarketing,
+          letterOfIntentName: form.letterOfIntent?.name || null,
+          introVideoName: form.introVideo?.name || null,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSubmitError(data?.error || 'Failed to submit application. Please try again.');
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError('Network error while submitting application. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   // ── Render ──────────────────────────────────────────────────────────────────
@@ -326,11 +371,17 @@ export default function ApplicationModal() {
               {step === 7 && <StepG form={form} set={set} setCheck={setCheck} errors={errors} />}
             </div>
 
+            {submitError && (
+              <div className={`shrink-0 px-6 py-2.5 bg-red-500/10 border-t border-red-500/30 text-red-400 text-xs text-center ${openSans.className}`}>
+                {submitError}
+              </div>
+            )}
+
             {/* ── Footer nav ── */}
             <div className='shrink-0 flex items-center justify-between px-6 py-4 border-t border-white/10 bg-black/20'>
               <button
                 onClick={prev}
-                disabled={step === 1}
+                disabled={step === 1 || isSubmitting}
                 className={`flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full border border-white/20 text-white/60 hover:text-white hover:border-white/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed ${openSans.className}`}
               >
                 <svg className='w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
@@ -345,9 +396,14 @@ export default function ApplicationModal() {
 
               <button
                 onClick={next}
-                className={`flex items-center gap-2 text-sm font-bold px-6 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black transition-all hover:scale-105 ${openSans.className}`}
+                disabled={isSubmitting}
+                className={`flex items-center gap-2 text-sm font-bold px-6 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 ${openSans.className}`}
               >
-                {step === STEPS.length ? 'Submit Application' : 'Continue'}
+                {step === STEPS.length
+                  ? isSubmitting
+                    ? 'Submitting...'
+                    : 'Submit Application'
+                  : 'Continue'}
                 <svg className='w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M9 5l7 7-7 7' />
                 </svg>
