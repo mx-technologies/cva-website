@@ -134,18 +134,6 @@ export async function POST(req: Request) {
           ...(body.whyApplying?.trim() && {
             WHY_APPLYING: body.whyApplying.trim(),
           }),
-          ...(body.letterOfIntentName?.trim() && {
-            LETTER_OF_INTENT: body.letterOfIntentName.trim(),
-          }),
-          ...(body.letterOfIntentUrl?.trim() && {
-            LETTER_OF_INTENT_URL: body.letterOfIntentUrl.trim(),
-          }),
-          ...(body.introVideoName?.trim() && {
-            INTRO_VIDEO: body.introVideoName.trim(),
-          }),
-          ...(body.introVideoUrl?.trim() && {
-            INTRO_VIDEO_URL: body.introVideoUrl.trim(),
-          }),
           ...(body.genesis41Response?.trim() && {
             GENESIS_41_RESPONSE: body.genesis41Response.trim(),
           }),
