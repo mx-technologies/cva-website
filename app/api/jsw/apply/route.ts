@@ -16,8 +16,6 @@ interface JswApplicationPayload {
   whyPathway?: string;
   relevantExperience?: string;
   whyApplying?: string;
-  letterOfIntentName?: string | null;
-  introVideoName?: string | null;
   genesis41Response?: string;
   communityProblem?: string;
   correctionReflection?: string;
@@ -109,124 +107,130 @@ export async function POST(req: Request) {
           PHONE: whatsapp,
           CITY: countryCity,
           PATHWAY: pathway,
-            ...(body.highestQualification?.trim() && {
-              QUALIFICATION: body.highestQualification.trim(),
-            }),
-              ...(body.currentOccupation?.trim() && {
-                OCCUPATION: body.currentOccupation.trim(),
-              }),
-              ...(body.organisation?.trim() && {
-                ORGANISATION: body.organisation.trim(),
-              }),
-              ...(body.dateOfBirth?.trim() && {
-                DATE_OF_BIRTH: body.dateOfBirth.trim(),
-              }),
-              ...(body.confirmAge?.trim() && {
-                CONFIRM_AGE: body.confirmAge.trim(),
-              }),
-              ...(body.identifyChristian?.trim() && {
-                IDENTIFY_CHRISTIAN: body.identifyChristian.trim(),
-              }),
-              ...(body.whyPathway?.trim() && {
-                WHY_PATHWAY: body.whyPathway.trim(),
-              }),
-              ...(body.relevantExperience?.trim() && {
-                RELEVANT_EXPERIENCE: body.relevantExperience.trim(),
-              }),
-              ...(body.whyApplying?.trim() && {
-                WHY_APPLYING: body.whyApplying.trim(),
-              }),
-              ...(body.letterOfIntentName?.trim() && {
-                LETTER_OF_INTENT: body.letterOfIntentName.trim(),
-              }),
-              ...(body.introVideoName?.trim() && {
-                INTRO_VIDEO: body.introVideoName.trim(),
-              }),
-              ...(body.genesis41Response?.trim() && {
-                GENESIS_41_RESPONSE: body.genesis41Response.trim(),
-              }),
-              ...(body.communityProblem?.trim() && {
-                COMMUNITY_PROBLEM: body.communityProblem.trim(),
-              }),
-              ...(body.correctionReflection?.trim() && {
-                CORRECTION_REFLECTION: body.correctionReflection.trim(),
-              }),
-              ...(body.canAttendLive?.trim() && {
-                CAN_ATTEND_LIVE: body.canAttendLive.trim(),
-              }),
-              ...(body.canCompleteAssignments?.trim() && {
-                CAN_COMPLETE_ASSIGNMENTS: body.canCompleteAssignments.trim(),
-              }),
-              ...(body.hasDevice?.trim() && {
-                HAS_DEVICE: body.hasDevice.trim(),
-              }),
-              ...(body.manageResponsibilities?.trim() && {
-                MANAGE_RESPONSIBILITIES: body.manageResponsibilities.trim(),
-              }),
-              ...(typeof body.understandsFree === 'boolean' && {
-                UNDERSTANDS_FREE: body.understandsFree,
-              }),
-              ...(body.howHeard?.trim() && { HOW_HEARD: body.howHeard.trim() }),
-              ...(body.accommodations?.trim() && {
-                ACCOMMODATIONS: body.accommodations.trim(),
-              }),
-              ...(typeof body.certifyTruthful === 'boolean' && {
-                CERTIFY_TRUTHFUL: body.certifyTruthful,
-              }),
-              ...(typeof body.readPrivacyNotice === 'boolean' && {
-                READ_PRIVACY_NOTICE: body.readPrivacyNotice,
-              }),
-              ...(typeof body.consentProcessing === 'boolean' && {
-                CONSENT_PROCESSING: body.consentProcessing,
-              }),
-              ...(typeof body.agreeWhatsApp === 'boolean' && {
-                AGREE_WHATSAPP: body.agreeWhatsApp,
-              }),
-              ...(typeof body.agreeMarketing === 'boolean' && {
-                AGREE_MARKETING: body.agreeMarketing,
-              }),
-            },
-              listIds: Number.isNaN(listId) ? [3] : [listId],
-            updateEnabled: true,
+          ...(body.highestQualification?.trim() && {
+            QUALIFICATION: body.highestQualification.trim(),
           }),
-        });
+          ...(body.currentOccupation?.trim() && {
+            OCCUPATION: body.currentOccupation.trim(),
+          }),
+          ...(body.organisation?.trim() && {
+            ORGANISATION: body.organisation.trim(),
+          }),
+          ...(body.dateOfBirth?.trim() && {
+            DATE_OF_BIRTH: body.dateOfBirth.trim(),
+          }),
+          ...(body.confirmAge?.trim() && {
+            CONFIRM_AGE: body.confirmAge.trim(),
+          }),
+          ...(body.identifyChristian?.trim() && {
+            IDENTIFY_CHRISTIAN: body.identifyChristian.trim(),
+          }),
+          ...(body.whyPathway?.trim() && {
+            WHY_PATHWAY: body.whyPathway.trim(),
+          }),
+          ...(body.relevantExperience?.trim() && {
+            RELEVANT_EXPERIENCE: body.relevantExperience.trim(),
+          }),
+          ...(body.whyApplying?.trim() && {
+            WHY_APPLYING: body.whyApplying.trim(),
+          }),
+          ...(body.letterOfIntentName?.trim() && {
+            LETTER_OF_INTENT: body.letterOfIntentName.trim(),
+          }),
+          ...(body.letterOfIntentUrl?.trim() && {
+            LETTER_OF_INTENT_URL: body.letterOfIntentUrl.trim(),
+          }),
+          ...(body.introVideoName?.trim() && {
+            INTRO_VIDEO: body.introVideoName.trim(),
+          }),
+          ...(body.introVideoUrl?.trim() && {
+            INTRO_VIDEO_URL: body.introVideoUrl.trim(),
+          }),
+          ...(body.genesis41Response?.trim() && {
+            GENESIS_41_RESPONSE: body.genesis41Response.trim(),
+          }),
+          ...(body.communityProblem?.trim() && {
+            COMMUNITY_PROBLEM: body.communityProblem.trim(),
+          }),
+          ...(body.correctionReflection?.trim() && {
+            CORRECTION_REFLECTION: body.correctionReflection.trim(),
+          }),
+          ...(body.canAttendLive?.trim() && {
+            CAN_ATTEND_LIVE: body.canAttendLive.trim(),
+          }),
+          ...(body.canCompleteAssignments?.trim() && {
+            CAN_COMPLETE_ASSIGNMENTS: body.canCompleteAssignments.trim(),
+          }),
+          ...(body.hasDevice?.trim() && {
+            HAS_DEVICE: body.hasDevice.trim(),
+          }),
+          ...(body.manageResponsibilities?.trim() && {
+            MANAGE_RESPONSIBILITIES: body.manageResponsibilities.trim(),
+          }),
+          ...(typeof body.understandsFree === 'boolean' && {
+            UNDERSTANDS_FREE: body.understandsFree,
+          }),
+          ...(body.howHeard?.trim() && { HOW_HEARD: body.howHeard.trim() }),
+          ...(body.accommodations?.trim() && {
+            ACCOMMODATIONS: body.accommodations.trim(),
+          }),
+          ...(typeof body.certifyTruthful === 'boolean' && {
+            CERTIFY_TRUTHFUL: body.certifyTruthful,
+          }),
+          ...(typeof body.readPrivacyNotice === 'boolean' && {
+            READ_PRIVACY_NOTICE: body.readPrivacyNotice,
+          }),
+          ...(typeof body.consentProcessing === 'boolean' && {
+            CONSENT_PROCESSING: body.consentProcessing,
+          }),
+          ...(typeof body.agreeWhatsApp === 'boolean' && {
+            AGREE_WHATSAPP: body.agreeWhatsApp,
+          }),
+          ...(typeof body.agreeMarketing === 'boolean' && {
+            AGREE_MARKETING: body.agreeMarketing,
+          }),
+        },
+        listIds: Number.isNaN(listId) ? [3] : [listId],
+        updateEnabled: true,
+      }),
+    });
 
-      if(!contactRes.ok) {
-        const contactError = await contactRes.json().catch(() => ({}));
-    console.error('Brevo Contact Error:', contactError);
-    return NextResponse.json(
-      {
-        error:
-          contactError?.message ||
-          'Failed to save applicant details to Brevo.',
-      },
-      { status: 500 }
-    );
-  }
+    if (!contactRes.ok) {
+      const contactError = await contactRes.json().catch(() => ({}));
+      console.error('Brevo Contact Error:', contactError);
+      return NextResponse.json(
+        {
+          error:
+            contactError?.message ||
+            'Failed to save applicant details to Brevo.',
+        },
+        { status: 500 }
+      );
+    }
 
     // 2. Send confirmation email to the applicant via Brevo
     const safeName = escapeHtml(firstName);
-  const safeFullName = escapeHtml(fullLegalName);
-  const safeEmail = escapeHtml(email);
-  const safeWhatsapp = escapeHtml(whatsapp);
-  const safeLocation = escapeHtml(countryCity);
-  const safePathway = escapeHtml(pathway);
+    const safeFullName = escapeHtml(fullLegalName);
+    const safeEmail = escapeHtml(email);
+    const safeWhatsapp = escapeHtml(whatsapp);
+    const safeLocation = escapeHtml(countryCity);
+    const safePathway = escapeHtml(pathway);
 
-  const emailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'api-key': apiKey,
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      sender: {
-        email: 'no-reply@christsvictoriousnation.org',
-        name: 'Joseph School of Wisdom',
+    const emailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': apiKey,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
       },
-      to: [{ email, name: fullLegalName }],
-      subject: 'JSW 2027 · Your Application Has Been Received',
-      htmlContent: `
+      body: JSON.stringify({
+        sender: {
+          email: 'no-reply@christsvictoriousnation.org',
+          name: 'Joseph School of Wisdom',
+        },
+        to: [{ email, name: fullLegalName }],
+        subject: 'JSW 2027 · Your Application Has Been Received',
+        htmlContent: `
           <!DOCTYPE html>
           <html>
           <head>
@@ -274,31 +278,31 @@ export async function POST(req: Request) {
           </body>
           </html>
         `,
-    }),
-  });
+      }),
+    });
 
-  if (!emailRes.ok) {
-    const emailError = await emailRes.json().catch(() => ({}));
-    console.error('Brevo Email Error:', emailError);
+    if (!emailRes.ok) {
+      const emailError = await emailRes.json().catch(() => ({}));
+      console.error('Brevo Email Error:', emailError);
+      return NextResponse.json(
+        {
+          error:
+            emailError?.message ||
+            'Application saved, but failed to send confirmation email.',
+        },
+        { status: 500 }
+      );
+    }
+
     return NextResponse.json(
-      {
-        error:
-          emailError?.message ||
-          'Application saved, but failed to send confirmation email.',
-      },
+      { success: true, message: 'Application submitted successfully.' },
+      { status: 200 }
+    );
+  } catch (error: any) {
+    console.error('JSW Application Error:', error);
+    return NextResponse.json(
+      { error: error?.message || 'Failed to submit application.' },
       { status: 500 }
     );
   }
-
-  return NextResponse.json(
-    { success: true, message: 'Application submitted successfully.' },
-    { status: 200 }
-  );
-} catch (error: any) {
-  console.error('JSW Application Error:', error);
-  return NextResponse.json(
-    { error: error?.message || 'Failed to submit application.' },
-    { status: 500 }
-  );
-}
 }

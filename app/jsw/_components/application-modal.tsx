@@ -25,10 +25,7 @@ type FormData = {
   relevantExperience: string;
   // C
   whyApplying: string;
-  letterOfIntent: File | null;
   // D
-  introVideo: File | null;
-  // E
   genesis41Response: string;
   communityProblem: string;
   correctionReflection: string;
@@ -65,8 +62,6 @@ const INITIAL: FormData = {
   whyPathway: '',
   relevantExperience: '',
   whyApplying: '',
-  letterOfIntent: null,
-  introVideo: null,
   genesis41Response: '',
   communityProblem: '',
   correctionReflection: '',
@@ -116,11 +111,10 @@ function WordCounter({
 const STEPS = [
   { id: 1, label: 'Personal Details' },
   { id: 2, label: 'Pathway' },
-  { id: 3, label: 'Intent & Letter' },
-  { id: 4, label: 'Video' },
-  { id: 5, label: 'Written Responses' },
-  { id: 6, label: 'Availability' },
-  { id: 7, label: 'Declarations' },
+  { id: 3, label: 'Intent & Motivation' },
+  { id: 4, label: 'Written Responses' },
+  { id: 5, label: 'Availability' },
+  { id: 6, label: 'Declarations' },
 ];
 
 // ─── Shared input styles ──────────────────────────────────────────────────────
@@ -177,12 +171,6 @@ export default function ApplicationModal() {
     setErrors((er) => { const n = { ...er }; delete n[field]; return n; });
   };
 
-  const setFile = (field: 'letterOfIntent' | 'introVideo') => (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] ?? null;
-    setForm((f) => ({ ...f, [field]: file }));
-    setErrors((er) => { const n = { ...er }; delete n[field]; return n; });
-  };
-
   const setCheck = (field: keyof FormData) => (e: ChangeEvent<HTMLInputElement>) => {
     setForm((f) => ({ ...f, [field]: e.target.checked }));
     setErrors((er) => { const n = { ...er }; delete n[field]; return n; });
@@ -206,41 +194,31 @@ export default function ApplicationModal() {
     if (s === 2) {
       if (!form.pathway) e.pathway = 'Select a pathway';
       const wc = wordCount(form.whyPathway);
-      if (wc < 100 || wc > 150) e.whyPathway = `Must be 100–150 words (currently ${wc})`;
+      if (wc < 50 || wc > 150) e.whyPathway = `Must be 50–150 words (currently ${wc})`;
       const wc2 = wordCount(form.relevantExperience);
       if (wc2 < 1 || wc2 > 150) e.relevantExperience = `Up to 150 words required`;
     }
     if (s === 3) {
       const wc = wordCount(form.whyApplying);
-      if (wc < 100 || wc > 150) e.whyApplying = `Must be 100–150 words (currently ${wc})`;
-      if (!form.letterOfIntent) e.letterOfIntent = 'PDF required (max 2 pages)';
-      else if (form.letterOfIntent.type !== 'application/pdf') e.letterOfIntent = 'Must be a PDF file';
+      if (wc < 50 || wc > 150) e.whyApplying = `Must be 50–150 words (currently ${wc})`;
     }
     if (s === 4) {
-      if (!form.introVideo) e.introVideo = 'Video required';
-      else {
-        const ok = ['video/mp4', 'video/quicktime'].includes(form.introVideo.type);
-        if (!ok) e.introVideo = 'Must be MP4 or MOV';
-        else if (form.introVideo.size > 100 * 1024 * 1024) e.introVideo = 'File must be under 100 MB';
-      }
+      const wc1 = wordCount(form.genesis41Response);
+      if (wc1 < 50 || wc1 > 200) e.genesis41Response = `Must be 50–200 words (currently ${wc1})`;
+      const wc2 = wordCount(form.communityProblem);
+      if (wc2 < 50 || wc2 > 200) e.communityProblem = `Must be 50–200 words (currently ${wc2})`;
+      const wc3 = wordCount(form.correctionReflection);
+      if (wc3 < 50 || wc3 > 150) e.correctionReflection = `Must be 50–150 words (currently ${wc3})`;
     }
     if (s === 5) {
-      const wc1 = wordCount(form.genesis41Response);
-      if (wc1 < 150 || wc1 > 200) e.genesis41Response = `Must be 150–200 words (currently ${wc1})`;
-      const wc2 = wordCount(form.communityProblem);
-      if (wc2 < 150 || wc2 > 200) e.communityProblem = `Must be 150–200 words (currently ${wc2})`;
-      const wc3 = wordCount(form.correctionReflection);
-      if (wc3 < 100 || wc3 > 150) e.correctionReflection = `Must be 100–150 words (currently ${wc3})`;
-    }
-    if (s === 6) {
       if (!form.canAttendLive) e.canAttendLive = 'Required';
       if (!form.canCompleteAssignments) e.canCompleteAssignments = 'Required';
       if (!form.hasDevice) e.hasDevice = 'Required';
       const wc = wordCount(form.manageResponsibilities);
-      if (wc < 100 || wc > 150) e.manageResponsibilities = `Must be 100–150 words (currently ${wc})`;
+      if (wc < 50 || wc > 150) e.manageResponsibilities = `Must be 50–150 words (currently ${wc})`;
       if (!form.understandsFree) e.understandsFree = 'Required';
     }
-    if (s === 7) {
+    if (s === 6) {
       if (!form.certifyTruthful) e.certifyTruthful = 'Required';
       if (!form.readPrivacyNotice) e.readPrivacyNotice = 'Required';
       if (!form.consentProcessing) e.consentProcessing = 'Required';
@@ -283,8 +261,6 @@ export default function ApplicationModal() {
           whyPathway: form.whyPathway,
           relevantExperience: form.relevantExperience,
           whyApplying: form.whyApplying,
-          letterOfIntentName: form.letterOfIntent?.name || null,
-          introVideoName: form.introVideo?.name || null,
           genesis41Response: form.genesis41Response,
           communityProblem: form.communityProblem,
           correctionReflection: form.correctionReflection,
@@ -380,11 +356,10 @@ export default function ApplicationModal() {
             <div ref={scrollRef} className='flex-1 overflow-y-auto px-6 py-6 space-y-5'>
               {step === 1 && <StepA form={form} set={set} setCheck={setCheck} errors={errors} />}
               {step === 2 && <StepB form={form} set={set} errors={errors} />}
-              {step === 3 && <StepC form={form} set={set} setFile={setFile} errors={errors} />}
-              {step === 4 && <StepD form={form} setFile={setFile} errors={errors} />}
-              {step === 5 && <StepE form={form} set={set} errors={errors} />}
-              {step === 6 && <StepF form={form} set={set} setCheck={setCheck} errors={errors} />}
-              {step === 7 && <StepG form={form} set={set} setCheck={setCheck} errors={errors} />}
+              {step === 3 && <StepC form={form} set={set} errors={errors} />}
+              {step === 4 && <StepE form={form} set={set} errors={errors} />}
+              {step === 5 && <StepF form={form} set={set} setCheck={setCheck} errors={errors} />}
+              {step === 6 && <StepG form={form} set={set} setCheck={setCheck} errors={errors} />}
             </div>
 
             {submitError && (
@@ -597,9 +572,9 @@ function StepB({
       </Field>
 
       <Field
-        label='Why have you chosen this pathway? * (100–150 words)'
+        label='Why have you chosen this pathway? * (50–150 words)'
         error={errors.whyPathway}
-        footer={<WordCounter value={form.whyPathway} min={100} max={150} />}
+        footer={<WordCounter value={form.whyPathway} min={50} max={150} />}
       >
         <textarea
           rows={6}
@@ -630,11 +605,10 @@ function StepB({
 // ─── STEP C — Intent ─────────────────────────────────────────────────────────
 
 function StepC({
-  form, set, setFile, errors,
+  form, set, errors,
 }: {
   form: FormData;
   set: (f: keyof FormData) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
-  setFile: (f: 'letterOfIntent' | 'introVideo') => (e: ChangeEvent<HTMLInputElement>) => void;
   errors: Record<string, string>;
 }) {
   return (
@@ -642,9 +616,9 @@ function StepC({
       <SectionHeading letter='C' title='Intent & Motivation' />
 
       <Field
-        label='Why are you applying to JSW at this stage? * (100–150 words)'
+        label='Why are you applying to JSW at this stage? * (50–150 words)'
         error={errors.whyApplying}
-        footer={<WordCounter value={form.whyApplying} min={100} max={150} />}
+        footer={<WordCounter value={form.whyApplying} min={50} max={150} />}
       >
         <textarea
           rows={6}
@@ -654,65 +628,11 @@ function StepC({
           onChange={set('whyApplying')}
         />
       </Field>
-
-      <Field label='Personal letter of intent * (PDF, max 2 pages)' error={errors.letterOfIntent}>
-        <FileUpload
-          accept='.pdf'
-          file={form.letterOfIntent}
-          onChange={setFile('letterOfIntent')}
-          hint='Address: why JSW, your learning goals, pathway relevance, planned application and readiness to commit.'
-          icon='📄'
-        />
-      </Field>
-
-      <InfoBox>
-        <strong>Letter of intent guidance:</strong> Up to two pages, PDF format. Cover why JSW, your learning goals, why your chosen pathway, how you plan to apply the learning, and your readiness to commit to the full programme.
-      </InfoBox>
     </div>
   );
 }
 
-// ─── STEP D — Video ──────────────────────────────────────────────────────────
-
-function StepD({
-  form, setFile, errors,
-}: {
-  form: FormData;
-  setFile: (f: 'letterOfIntent' | 'introVideo') => (e: ChangeEvent<HTMLInputElement>) => void;
-  errors: Record<string, string>;
-}) {
-  return (
-    <div className='space-y-5'>
-      <SectionHeading letter='D' title='One-Minute Introduction Video' />
-
-      <InfoBox>
-        <strong>What to cover in your video:</strong>
-        <ul className='mt-2 space-y-1 list-none'>
-          {[
-            'Who are you?',
-            'Why JSW?',
-            'What practical difference do you hope this education will make?',
-          ].map((p) => (
-            <li key={p} className='flex gap-2'><span className='text-amber-400'>→</span>{p}</li>
-          ))}
-        </ul>
-        <p className='mt-3 text-white/60 text-xs'>Phone recordings are sufficient. Accent, equipment quality and editing are not evaluated. Maximum 60 seconds · MP4 or MOV · Max 100 MB. Do not send video links — direct upload only.</p>
-      </InfoBox>
-
-      <Field label='Upload your introduction video * (MP4 or MOV, max 60 s, max 100 MB)' error={errors.introVideo}>
-        <FileUpload
-          accept='video/mp4,video/quicktime,.mp4,.mov'
-          file={form.introVideo}
-          onChange={setFile('introVideo')}
-          hint='Accepted formats: MP4, MOV. Maximum file size: 100 MB.'
-          icon='🎬'
-        />
-      </Field>
-    </div>
-  );
-}
-
-// ─── STEP E — Written responses ───────────────────────────────────────────────
+// ─── STEP D — Written responses ───────────────────────────────────────────────
 
 function StepE({
   form, set, errors,
@@ -723,15 +643,15 @@ function StepE({
 }) {
   return (
     <div className='space-y-6'>
-      <SectionHeading letter='E' title='Initial Written Responses' />
+      <SectionHeading letter='D' title='Initial Written Responses' />
       <InfoBox>
         These responses are part of the application review component. They are <strong>not</strong> the separate written assessment you will receive if shortlisted.
       </InfoBox>
 
       <Field
-        label="Genesis 41 — What does Joseph's response teach about spiritual insight, preparation and execution? * (150–200 words)"
+        label="Genesis 41 — What does Joseph's response teach about spiritual insight, preparation and execution? * (50–200 words)"
         error={errors.genesis41Response}
-        footer={<WordCounter value={form.genesis41Response} min={150} max={200} />}
+        footer={<WordCounter value={form.genesis41Response} min={50} max={200} />}
       >
         <textarea
           rows={8}
@@ -743,9 +663,9 @@ function StepE({
       </Field>
 
       <Field
-        label='Describe one real problem in your community, workplace or ministry. How would you investigate, address and measure it? * (150–200 words)'
+        label='Describe one real problem in your community, workplace or ministry. How would you investigate, address and measure it? * (50–200 words)'
         error={errors.communityProblem}
-        footer={<WordCounter value={form.communityProblem} min={150} max={200} />}
+        footer={<WordCounter value={form.communityProblem} min={50} max={200} />}
       >
         <textarea
           rows={8}
@@ -757,9 +677,9 @@ function StepE({
       </Field>
 
       <Field
-        label='Describe a time you received correction, failed or revised your position. What changed? * (100–150 words)'
+        label='Describe a time you received correction, failed or revised your position. What changed? * (50–150 words)'
         error={errors.correctionReflection}
-        footer={<WordCounter value={form.correctionReflection} min={100} max={150} />}
+        footer={<WordCounter value={form.correctionReflection} min={50} max={150} />}
       >
         <textarea
           rows={6}
@@ -826,9 +746,9 @@ function StepF({
       </Field>
 
       <Field
-        label='How will you manage other responsibilities to participate consistently? * (100–150 words)'
+        label='How will you manage other responsibilities to participate consistently? * (50–150 words)'
         error={errors.manageResponsibilities}
-        footer={<WordCounter value={form.manageResponsibilities} min={100} max={150} />}
+        footer={<WordCounter value={form.manageResponsibilities} min={50} max={150} />}
       >
         <textarea
           rows={6}
@@ -1036,51 +956,5 @@ function CheckField({
       </label>
       <FieldError msg={error} />
     </>
-  );
-}
-
-function FileUpload({
-  accept, file, onChange, hint, icon,
-}: {
-  accept: string;
-  file: File | null;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  hint: string;
-  icon: string;
-}) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  return (
-    <div>
-      <input
-        ref={inputRef}
-        type='file'
-        accept={accept}
-        onChange={onChange}
-        className='hidden'
-      />
-      <button
-        type='button'
-        onClick={() => inputRef.current?.click()}
-        className={`w-full border-2 border-dashed rounded-xl p-6 text-center transition-all ${file
-            ? 'border-amber-400/40 bg-amber-400/5'
-            : 'border-white/15 hover:border-white/30 bg-white/5'
-          }`}
-      >
-        <div className='text-3xl mb-2'>{file ? '✅' : icon}</div>
-        {file ? (
-          <div>
-            <p className={`text-white font-semibold text-sm mb-1 ${openSans.className}`}>{file.name}</p>
-            <p className={`text-white/50 text-xs ${openSans.className}`}>
-              {(file.size / 1024 / 1024).toFixed(2)} MB · Click to replace
-            </p>
-          </div>
-        ) : (
-          <div>
-            <p className={`text-white/70 font-semibold text-sm mb-1 ${openSans.className}`}>Click to upload</p>
-            <p className={`text-white/40 text-xs ${openSans.className}`}>{hint}</p>
-          </div>
-        )}
-      </button>
-    </div>
   );
 }
