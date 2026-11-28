@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: 'What do I submit?',
-    a: 'An application form, pathway choice, letter of intent (PDF, up to two pages), a direct-upload one-minute video (MP4 or MOV, max 100 MB), initial written responses and required privacy acknowledgements.',
+    a: 'An application form, pathway choice, initial written responses and required privacy acknowledgements.',
   },
   {
     q: 'Is there an interview?',
@@ -50,10 +50,6 @@ const faqs = [
     a: 'No. JSW completion does not itself confer professional accreditation, ministerial ordination or automatic authorisation to establish a church.',
   },
   {
-    q: 'What if I have trouble uploading my video?',
-    a: 'Contact the verified admissions contact listed on the CVN website before the closing date. Do not send personal videos to unverified contacts.',
-  },
-  {
     q: 'Do I need prior professional experience?',
     a: 'No. Applicants must demonstrate readiness and commitment, but no prior professional experience is required.',
   },
@@ -73,9 +69,8 @@ function FAQItem({ q, a }: { q: string; a: string }) {
           {q}
         </span>
         <span
-          className={`shrink-0 w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-white/60 transition-transform ${
-            open ? 'rotate-45' : ''
-          }`}
+          className={`shrink-0 w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-white/60 transition-transform ${open ? 'rotate-45' : ''
+            }`}
         >
           <svg
             className='w-3 h-3'

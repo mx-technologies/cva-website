@@ -7,25 +7,15 @@ const steps = [
   {
     num: '01',
     title: 'Complete the application form',
-    desc: 'Fill in personal details, choose your pathway, and answer the initial written response questions on the official form linked below.',
+    desc: 'Fill in personal details, choose your pathway, and answer the initial written response questions on the official form.',
   },
   {
     num: '02',
-    title: 'Upload your letter of intent',
-    desc: 'A PDF of up to two pages covering why JSW, your learning goals, pathway relevance, planned application and readiness to commit.',
-  },
-  {
-    num: '03',
-    title: 'Upload your one-minute video',
-    desc: 'Direct file upload (MP4 or MOV, max 60 seconds, max 100 MB). Tell us: who you are, why JSW, and what difference you hope this education will make. Phone recordings are fine.',
-  },
-  {
-    num: '04',
     title: 'Submit and await assessment invitation',
     desc: 'Shortlisted applicants are invited to a separate written assessment (16–18 December). There is no interview for the 2027 cohort.',
   },
   {
-    num: '05',
+    num: '03',
     title: 'Admission decision — 23 December',
     desc: 'Decisions are communicated via the official CVN email address. Only 15 places are available; the minimum composite score is 85%.',
   },
@@ -58,7 +48,7 @@ export default function ApplySection() {
           <h2
             className={`text-4xl md:text-5xl font-bold text-white leading-tight max-w-2xl ${playfairDisplay.className}`}
           >
-            Five steps to your 2027 place.
+            Three steps to your 2027 place.
           </h2>
           <div
             className={`p-4 rounded-xl border border-amber-400/30 bg-amber-400/5 max-w-xs ${openSans.className}`}
