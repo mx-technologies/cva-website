@@ -277,12 +277,29 @@ export default function ApplicationModal() {
           highestQualification: form.highestQualification,
           currentOccupation: form.currentOccupation,
           organisation: form.organisation,
+          confirmAge: form.confirmAge,
+          identifyChristian: form.identifyChristian,
           pathway: form.pathway,
-          howHeard: form.howHeard,
-          agreeWhatsApp: form.agreeWhatsApp,
-          agreeMarketing: form.agreeMarketing,
+          whyPathway: form.whyPathway,
+          relevantExperience: form.relevantExperience,
+          whyApplying: form.whyApplying,
           letterOfIntentName: form.letterOfIntent?.name || null,
           introVideoName: form.introVideo?.name || null,
+          genesis41Response: form.genesis41Response,
+          communityProblem: form.communityProblem,
+          correctionReflection: form.correctionReflection,
+          canAttendLive: form.canAttendLive,
+          canCompleteAssignments: form.canCompleteAssignments,
+          hasDevice: form.hasDevice,
+          manageResponsibilities: form.manageResponsibilities,
+          understandsFree: form.understandsFree,
+          howHeard: form.howHeard,
+          accommodations: form.accommodations,
+          certifyTruthful: form.certifyTruthful,
+          readPrivacyNotice: form.readPrivacyNotice,
+          consentProcessing: form.consentProcessing,
+          agreeWhatsApp: form.agreeWhatsApp,
+          agreeMarketing: form.agreeMarketing,
         }),
       });
 
@@ -344,9 +361,8 @@ export default function ApplicationModal() {
                 {STEPS.map((s) => (
                   <div
                     key={s.id}
-                    className={`h-1 flex-1 rounded-full transition-all ${
-                      s.id < step ? 'bg-amber-400' : s.id === step ? 'bg-amber-400/60' : 'bg-white/10'
-                    }`}
+                    className={`h-1 flex-1 rounded-full transition-all ${s.id < step ? 'bg-amber-400' : s.id === step ? 'bg-amber-400/60' : 'bg-white/10'
+                      }`}
                   />
                 ))}
               </div>
@@ -553,11 +569,10 @@ function StepB({
           {pathways.map((p) => (
             <label
               key={p.value}
-              className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-all ${
-                form.pathway === p.value
+              className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-all ${form.pathway === p.value
                   ? 'border-amber-400 bg-amber-400/10 text-white'
                   : 'border-white/15 bg-white/5 text-white/70 hover:border-white/30'
-              } ${openSans.className}`}
+                } ${openSans.className}`}
             >
               <input
                 type='radio'
@@ -568,9 +583,8 @@ function StepB({
                 className='hidden'
               />
               <span
-                className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                  form.pathway === p.value ? 'border-amber-400' : 'border-white/30'
-                }`}
+                className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${form.pathway === p.value ? 'border-amber-400' : 'border-white/30'
+                  }`}
               >
                 {form.pathway === p.value && (
                   <span className='w-2 h-2 rounded-full bg-amber-400' />
@@ -976,11 +990,10 @@ function RadioGroup({
       {options.map((o) => (
         <label
           key={o.value}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border cursor-pointer text-sm transition-all ${
-            value === o.value
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border cursor-pointer text-sm transition-all ${value === o.value
               ? 'border-amber-400 bg-amber-400/10 text-white font-semibold'
               : 'border-white/15 bg-white/5 text-white/60 hover:border-white/30'
-          } ${openSans.className}`}
+            } ${openSans.className}`}
         >
           <input
             type='radio'
@@ -1009,9 +1022,8 @@ function CheckField({
     <>
       <label className={`flex gap-3 cursor-pointer ${openSans.className}`}>
         <span
-          className={`shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center transition-colors mt-0.5 ${
-            checked ? 'border-amber-400 bg-amber-400' : 'border-white/30 bg-transparent'
-          }`}
+          className={`shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center transition-colors mt-0.5 ${checked ? 'border-amber-400 bg-amber-400' : 'border-white/30 bg-transparent'
+            }`}
         >
           {checked && (
             <svg className='w-3 h-3 text-black' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
@@ -1049,11 +1061,10 @@ function FileUpload({
       <button
         type='button'
         onClick={() => inputRef.current?.click()}
-        className={`w-full border-2 border-dashed rounded-xl p-6 text-center transition-all ${
-          file
+        className={`w-full border-2 border-dashed rounded-xl p-6 text-center transition-all ${file
             ? 'border-amber-400/40 bg-amber-400/5'
             : 'border-white/15 hover:border-white/30 bg-white/5'
-        }`}
+          }`}
       >
         <div className='text-3xl mb-2'>{file ? '✅' : icon}</div>
         {file ? (

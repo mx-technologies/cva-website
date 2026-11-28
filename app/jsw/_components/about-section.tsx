@@ -11,7 +11,7 @@ export default function AboutSection() {
         </svg>
       ),
       title: 'Formation',
-      desc: 'Biblical and character formation that shapes who you are before it shapes what you do.',
+      desc: 'Developing spiritual maturity, biblical understanding, integrity and character.',
     },
     {
       icon: (
@@ -20,7 +20,7 @@ export default function AboutSection() {
         </svg>
       ),
       title: 'Equipping',
-      desc: 'Developing the intellectual, analytical and practical tools to think and act with wisdom.',
+      desc: 'Developing intellectual capacity, specialised knowledge and practical competence.',
     },
     {
       icon: (
@@ -29,7 +29,22 @@ export default function AboutSection() {
         </svg>
       ),
       title: 'Multiplication',
-      desc: 'Applying learning to practical problems and contributing to others around you.',
+      desc: 'Developing people who can transfer knowledge, empower others and build solutions and systems that endure.',
+    },
+  ];
+
+  const philosophy = [
+    {
+      term: 'Apprehend',
+      desc: 'Discern God’s intentions.',
+    },
+    {
+      term: 'Understand',
+      desc: 'Develop the wisdom, knowledge and competence required.',
+    },
+    {
+      term: 'Translate',
+      desc: 'Turn understanding into tangible, excellent and sustainable results.',
     },
   ];
 
@@ -49,25 +64,50 @@ export default function AboutSection() {
             <h2
               className={`text-4xl md:text-5xl font-bold text-white leading-tight mb-8 ${playfairDisplay.className}`}
             >
-              An alternative Christian education system.
+              Education That Produces Results.
             </h2>
             <div className={`space-y-5 text-white/70 text-base leading-relaxed ${openSans.className}`}>
               <p>
-                Joseph&apos;s School of Wisdom (JSW) is designed to raise people
-                who can apprehend God&apos;s intentions, understand what those
-                intentions require, and translate them into tangible, excellent
-                and sustainable results in the world.
+                Joseph School of Wisdom (JSW) is pioneering a new model of
+                Christ-centred education designed to meet current and future
+                needs in practical and prophetic ways.
               </p>
               <p>
-                The programme brings spiritual formation, rigorous thinking and
-                practical execution together — equipping students to discern,
-                understand and build with wisdom, integrity and excellence.
+                We believe that knowing God should produce people of wisdom,
+                strength, character and exceptional competence who are equipped
+                to address real challenges and make meaningful contributions to
+                society.
               </p>
               <p>
-                Admission is selective and highly competitive. Applicants should
-                be prepared for live classes, independent study and a collective
-                pathway project.
+                At JSW, exploits include building well-governed institutions,
+                developing sustainable enterprises, creating innovative
+                solutions, strengthening communities and establishing effective
+                ministries.
               </p>
+            </div>
+
+            {/* Educational Philosophy */}
+            <div className='mt-10 p-6 rounded-2xl border border-white/10 bg-white/5'>
+              <p
+                className={`text-amber-400 text-xs tracking-[0.25em] uppercase font-semibold mb-2 ${openSans.className}`}
+              >
+                Our Educational Philosophy
+              </p>
+              <h3
+                className={`text-2xl font-bold text-white mb-5 ${playfairDisplay.className}`}
+              >
+                Apprehend. Understand. Translate.
+              </h3>
+              <div className={`space-y-3 text-sm leading-relaxed ${openSans.className}`}>
+                {philosophy.map((item) => (
+                  <p key={item.term} className='text-white/70'>
+                    <span className='text-amber-400 font-semibold'>
+                      {item.term}:
+                    </span>{' '}
+                    {item.desc}
+                  </p>
+                ))}
+              </div>
             </div>
 
             {/* Stats row */}
@@ -95,6 +135,11 @@ export default function AboutSection() {
 
           {/* Right: pillars */}
           <div className='space-y-6'>
+            <p
+              className={`text-white/70 text-sm font-medium ${openSans.className}`}
+            >
+              We pursue this through three institutional pillars:
+            </p>
             {pillars.map((p) => (
               <div
                 key={p.title}
@@ -126,7 +171,7 @@ export default function AboutSection() {
               <ul className={`space-y-2 text-white/70 text-sm ${openSans.className}`}>
                 {[
                   'Christians aged 18 or older',
-                  'Able to attend live online classes Tue–Thu',
+                  'Able to attend live online classes Tuesday to Thursday',
                   'Committed to assignments and collaborative projects',
                   'No prior professional experience required',
                   'No CVN membership required',

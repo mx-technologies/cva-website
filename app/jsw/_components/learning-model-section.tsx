@@ -140,7 +140,7 @@ export default function LearningModelSection() {
                 'Collaborative pathway project (assessed individually)',
                 'Real-world problem application, not abstract theory',
                 'Intellectual rigour and spiritual depth in equal measure',
-                'Full programme from 11 Jan onboarding to June 2027',
+                'Full programme from 11th of January onboarding to June 29th, 2027',
               ].map((item) => (
                 <li key={item} className='flex gap-3'>
                   <span className='text-amber-400 mt-0.5 shrink-0'>→</span>

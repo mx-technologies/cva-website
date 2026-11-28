@@ -14,7 +14,7 @@ export default function JSWFooter() {
             <p
               className={`text-[10px] tracking-[0.25em] text-amber-400 uppercase font-semibold mb-1 ${openSans.className}`}
             >
-              Joseph&apos;s School of
+              Joseph School of
             </p>
             <h2
               className={`text-2xl font-bold text-white mb-4 ${playfairDisplay.className}`}
@@ -24,8 +24,8 @@ export default function JSWFooter() {
             <p
               className={`text-white/60 text-sm leading-relaxed ${openSans.className}`}
             >
-              An alternative Christian education system. Rooted in Christ.
-              Equipped for life.
+              A new model of Christ-centred education. Know God. Be Strong. Do
+              Exploits.
             </p>
           </div>
 
@@ -88,7 +88,7 @@ export default function JSWFooter() {
         <div className='border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/40'>
           <span className={openSans.className}>
             &copy; {new Date().getFullYear()} Christ&apos;s Victorious Nation ·
-            Joseph&apos;s School of Wisdom. All rights reserved.
+            Joseph School of Wisdom. All rights reserved.
           </span>
           <div className={`flex gap-6 ${openSans.className}`}>
             <a href='#privacy' className='hover:text-amber-400 transition-colors'>

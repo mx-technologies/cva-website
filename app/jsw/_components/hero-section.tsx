@@ -61,27 +61,31 @@ export default function HeroSection() {
         <p
           className={`text-amber-400 text-xs md:text-sm tracking-[0.3em] uppercase font-semibold mb-6 ${openSans.className}`}
         >
-          2027 Inaugural Cohort · Now Open
+          2027 Inaugural Cohort · Applications Open
         </p>
 
         {/* Headline */}
         <h1
           className={`text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] max-w-4xl mb-6 ${playfairDisplay.className}`}
         >
-          The New{' '}
+          Redefining{' '}
           <span className='relative inline-block'>
-            <span className='text-amber-400'>Education</span>
+            <span className='text-amber-400'>Education.</span>
             <span className='absolute -bottom-1 left-0 right-0 h-[3px] bg-amber-400/40 rounded-full' />
           </span>
-          <br />
-          Standard.
         </h1>
 
         {/* Tagline */}
         <p
-          className={`text-white/60 text-lg md:text-xl max-w-2xl leading-relaxed mb-4 ${openSans.className}`}
+          className={`text-white/80 text-lg md:text-xl font-semibold max-w-2xl leading-relaxed mb-4 ${openSans.className}`}
         >
-          Rooted in Christ. Equipped for life.
+          Know God. Be Strong. Do Exploits.
+        </p>
+        <p
+          className={`text-white/70 text-base md:text-lg max-w-2xl leading-relaxed mb-4 ${openSans.className}`}
+        >
+          A new model of Christ-centred education, integrating spiritual
+          formation, intellectual development and practical competence.
         </p>
         <p
           className={`text-white/80 text-base md:text-lg max-w-2xl leading-relaxed mb-12 ${openSans.className}`}
@@ -96,9 +100,9 @@ export default function HeroSection() {
           className={`flex flex-wrap gap-3 mb-14 ${openSans.className}`}
         >
           {[
-            '100% Online',
-            'January – June 2027',
-            'Tue · Wed · Thu · 7:30–9:00 pm WAT',
+            'Fully Online',
+            'January–June 2027',
+            'Tuesday · Wednesday · Thursday · 7:30–9:00 pm WAT',
             'Tuition-Free',
             '15 Places',
             'Ages 18+',
