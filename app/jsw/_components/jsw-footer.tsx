@@ -66,7 +66,7 @@ export default function JSWFooter() {
             <ul className={`space-y-2 text-sm text-white/70 ${openSans.className}`}>
               {[
                 ['Applications open', '28 Nov 2026'],
-                ['Applications close', '14 Dec 2026 · 11:59 pm WAT'],
+                ['Applications close', '18 Dec 2026 · 11:59 pm WAT'],
                 ['Admission notices', '23 Dec 2026'],
                 ['Onboarding', '11 Jan 2027'],
                 ['First class', '12 Jan 2027'],

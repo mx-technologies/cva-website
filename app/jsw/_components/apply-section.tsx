@@ -23,7 +23,7 @@ const steps = [
 
 const dates = [
   { date: '28 Nov 2026', event: 'Applications open' },
-  { date: '14 Dec 2026', event: 'Applications close · 11:59 pm WAT' },
+  { date: '18 Dec 2026', event: 'Applications close · 11:59 pm WAT' },
   { date: '15–16 Dec', event: 'Eligibility screening & assessment invitations' },
   { date: '16–18 Dec', event: 'Separate written assessment window' },
   { date: '19–21 Dec', event: 'Marking, moderation & ranked shortlist' },
@@ -56,7 +56,7 @@ export default function ApplySection() {
             <p className='text-amber-400 text-xs font-semibold uppercase tracking-widest mb-1'>
               Deadline
             </p>
-            <p className='text-white font-bold text-lg'>14 December 2026</p>
+            <p className='text-white font-bold text-lg'>18 December 2026</p>
             <p className='text-white/60 text-sm'>11:59 pm West Africa Time</p>
           </div>
         </div>
