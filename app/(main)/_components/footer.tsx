@@ -60,6 +60,11 @@ export default function Footer() {
                     A new vision
                   </Link>
                 </li>
+                <li>
+                  <Link href='/jsw' className='hover:text-primary-hover'>
+                    JSW
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
