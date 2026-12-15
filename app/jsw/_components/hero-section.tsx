@@ -4,7 +4,7 @@ import { openSans, playfairDisplay } from '@/lib/utils';
 import { useEffect, useState } from 'react';
 import { useApplication } from './application-context';
 
-const DEADLINE = new Date('2026-12-14T23:59:00+01:00'); // 11:59 pm WAT
+const DEADLINE = new Date('2026-12-18T23:59:00+01:00'); // 11:59 pm WAT
 
 function pad(n: number) {
   return String(n).padStart(2, '0');
@@ -146,7 +146,7 @@ export default function HeroSection() {
           <p
             className={`text-xs text-white/40 uppercase tracking-widest mb-4 ${openSans.className}`}
           >
-            Applications close · 14 December 2026 · 11:59 pm WAT
+            Applications close · 18 December 2026 · 11:59 pm WAT
           </p>
           <div className='flex gap-4 md:gap-6'>
             {[

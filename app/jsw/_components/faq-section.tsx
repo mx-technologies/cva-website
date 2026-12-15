@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: 'When do applications close?',
-    a: '14 December 2026 at 11:59 pm West Africa Time (WAT / UTC+1).',
+    a: '18 December 2026 at 11:59 pm West Africa Time (WAT / UTC+1).',
   },
   {
     q: 'When will I know the outcome?',
